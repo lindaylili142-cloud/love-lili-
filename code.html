@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最爱李李</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { body: ['"LXGW WenKai"','serif'], title: ['"Noto Serif SC"','serif'] },
+                colors: {
+                    coral: { 400:'#FF9A9A', 500:'#FF6B6B', 600:'#E85555' },
+                    plum: { 400:'#B86BA0', 500:'#9B4D7A', 600:'#7A3560' },
+                    mint: { 400:'#7EC8A0', 500:'#5DAF82' },
+                    warm: { 300:'#FFE0D0', 400:'#FFB5B5', 500:'#FF9A76' }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        body { font-family:'LXGW WenKai',serif; background:linear-gradient(180deg,#FFF5EB 0%,#FFE8D6 50%,#FFDBC5 100%); color:#4A3728; overflow-x:hidden; }
+        .font-title { font-family:'Noto Serif SC',serif; }
+        .bg-bubble { position:fixed; border-radius:50%; pointer-events:none; z-index:0; animation:float-up linear infinite; }
+        @keyframes float-up { 0%{transform:translateY(0) rotate(0deg);opacity:var(--o)} 100%{transform:translateY(-110vh) rotate(360deg);opacity:0} }
+        .hero-float { animation:hero-float 3s ease-in-out infinite; }
+        @keyframes hero-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        .bottle-heart-pop { position:absolute; pointer-events:none; z-index:20; animation:pop-heart 1.6s ease-out forwards; }
+        @keyframes pop-heart { 0%{opacity:1;transform:translate(0,0) scale(0.2)} 25%{opacity:1;transform:translate(var(--dx),-40px) scale(1.1)} 100%{opacity:0;transform:translate(calc(var(--dx)*2),-160px) scale(0.5) rotate(20deg)} }
+        .bottle-shake { animation:shake 0.4s ease; }
+        @keyframes shake { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-4deg)} 40%{transform:rotate(4deg)} 60%{transform:rotate(-2deg)} 80%{transform:rotate(2deg)} }
+        .btn-press { transition:transform 0.12s; }
+        .btn-press:active { transform:scale(0.9)!important; }
+        .tool-card { transition:transform 0.3s,box-shadow 0.3s; }
+        .tool-card:hover { transform:translateY(-8px); box-shadow:0 16px 48px rgba(255,107,107,0.18); }
+        .hug-progress { height:24px; border-radius:12px; background:#FFE0D0; overflow:hidden; }
+        .hug-fill { height:100%; border-radius:12px; background:linear-gradient(90deg,#FF6B6B,#FF9A76,#FFD93D); width:0%; transition:width 0.08s; position:relative; }
+        .hug-fill::after { content:''; position:absolute; top:3px; left:4px; right:4px; height:6px; border-radius:3px; background:rgba(255,255,255,0.35); }
+        .flying-kiss { position:fixed; pointer-events:none; z-index:1000; font-size:28px; animation:kiss-fly 1.8s ease-out forwards; }
+        @keyframes kiss-fly { 0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)} 100%{opacity:0;transform:translate(var(--kx),var(--ky)) scale(0.2) rotate(var(--kr))} }
+        .promise-note { animation:note-in 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes note-in { 0%{opacity:0;transform:scale(0.4) rotate(0deg)} 100%{opacity:1;transform:scale(1) rotate(var(--rot))} }
+        .toast-box { position:fixed; top:24px; left:50%; transform:translateX(-50%) translateY(-120px); z-index:9999; transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+        .toast-box.show { transform:translateX(-50%) translateY(0); }
+        .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.35); backdrop-filter:blur(6px); z-index:900; opacity:0; pointer-events:none; transition:opacity 0.3s; display:flex; align-items:center; justify-content:center; }
+        .modal-bg.open { opacity:1; pointer-events:all; }
+        .modal-box { background:white; border-radius:24px; padding:36px; max-width:440px; width:92%; transform:scale(0.8) translateY(30px); transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+        .modal-bg.open .modal-box { transform:scale(1) translateY(0); }
+        .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.7s,transform 0.7s; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .burst-heart { position:fixed; pointer-events:none; z-index:1000; animation:burst 1.2s ease-out forwards; }
+        @keyframes burst { 0%{opacity:1;transform:translate(0,0) scale(0.5)} 60%{opacity:1} 100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.3)} }
+        .tentacle-l { animation:sway-l 2.5s ease-in-out infinite; transform-origin:top center; }
+        .tentacle-r { animation:sway-r 2.5s ease-in-out infinite; transform-origin:top center; }
+        @keyframes sway-l { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-5deg)} }
+        @keyframes sway-r { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(5deg)} }
+        .heart-breathe { animation:breathe 2s ease-in-out infinite; }
+        @keyframes breathe { 0%,100%{transform:scale(1);opacity:0.7} 50%{transform:scale(1.2);opacity:1} }
+
+        /* 瓶内心形入场 */
+        .bottle-inner-heart {
+            position: absolute;
+            animation: heart-drop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        @keyframes heart-drop {
+            0% { opacity:0; transform:scale(0) translateY(-10px); }
+            100% { opacity:1; transform:scale(var(--s)) translateY(0) rotate(var(--r)); }
+        }
+
+        /* 转盘 */
+        .wheel-pointer { position:absolute; top:-8px; left:50%; transform:translateX(-50%); z-index:20; width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:28px solid #FF6B6B; filter:drop-shadow(0 3px 6px rgba(255,107,107,0.4)); }
+        .wheel-pointer::after { content:''; position:absolute; top:-32px; left:-8px; width:16px; height:16px; border-radius:50%; background:#FF6B6B; box-shadow:0 2px 6px rgba(255,107,107,0.4); }
+        .wheel-glow { position:absolute; inset:-20px; border-radius:50%; background:radial-gradient(circle,rgba(255,107,107,0.12) 0%,transparent 70%); pointer-events:none; animation:glow-pulse 2s ease-in-out infinite; }
+        @keyframes glow-pulse { 0%,100%{opacity:0.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.04)} }
+        .confetti { position:fixed; pointer-events:none; z-index:950; animation:confetti-fall 2.5s ease-out forwards; }
+        @keyframes confetti-fall { 0%{opacity:1;transform:translate(0,0) rotate(0deg)} 100%{opacity:0;transform:translate(var(--cx),var(--cy)) rotate(var(--cr))} }
+
+        ::-webkit-scrollbar { width:8px; }
+        ::-webkit-scrollbar-track { background:#FFF5EB; }
+        ::-webkit-scrollbar-thumb { background:#FFB5B5; border-radius:4px; }
+
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <div id="bgBubbles" class="fixed inset-0 z-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast-box">
+        <div class="bg-white rounded-2xl px-6 py-3 shadow-xl border border-coral-400/30 flex items-center gap-3">
+            <span id="toastIcon" class="text-xl">💕</span>
+            <span id="toastText" class="text-warm-500 font-bold"></span>
+        </div>
+    </div>
+
+    <!-- 情话盲盒 -->
+    <div id="loveModal" class="modal-bg" onclick="if(event.target===this)closeLoveModal()">
+        <div class="modal-box text-center">
+            <div class="text-5xl mb-4">💌</div>
+            <p id="loveText" class="text-xl text-plum-500 leading-relaxed mb-6 min-h-[60px]"></p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="drawLove()" class="btn-press bg-coral-500 hover:bg-coral-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-colors"><i class="fas fa-sync-alt mr-2"></i>再抽一次</button>
+                <button onclick="closeLoveModal()" class="btn-press bg-warm-300 hover:bg-warm-400 text-warm-500 px-6 py-3 rounded-full font-bold transition-colors">收好啦</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 承诺 -->
+    <div id="promiseModal" class="modal-bg" onclick="if(event.target===this)closePromiseModal()">
+        <div class="modal-box">
+            <h3 class="font-title text-2xl text-plum-500 mb-4 text-center font-semibold">写下你的承诺</h3>
+            <textarea id="promiseInput" rows="3" maxlength="50" placeholder="对李李的承诺..." class="w-full p-4 rounded-xl border-2 border-warm-300 focus:border-coral-500 focus:outline-none resize-none text-lg transition-colors" style="font-family:'LXGW WenKai',serif"></textarea>
+            <div class="flex justify-between items-center mt-4">
+                <span class="text-sm text-warm-500/60"><span id="charCount">0</span>/50</span>
+                <div class="flex gap-3">
+                    <button onclick="closePromiseModal()" class="btn-press px-5 py-2 rounded-full bg-warm-300 text-warm-500 font-bold transition-colors">取消</button>
+                    <button onclick="addPromise()" class="btn-press px-5 py-2 rounded-full bg-coral-500 text-white font-bold shadow-lg hover:bg-coral-600 transition-colors">贴上去</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 转盘结果 -->
+    <div id="wheelResultModal" class="modal-bg" onclick="if(event.target===this)closeWheelResult()">
+        <div class="modal-box text-center">
+            <div id="resultEmoji" class="text-7xl mb-4"></div>
+            <h3 class="font-title text-2xl text-plum-500 mb-2 font-semibold">恭喜获得</h3>
+            <p id="resultText" class="text-2xl text-coral-500 font-bold mb-6 leading-relaxed"></p>
+            <div class="flex gap-3 justify-center flex-wrap">
+                <button onclick="spinWheel()" class="btn-press bg-coral-500 hover:bg-coral-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition-colors"><i class="fas fa-redo mr-2"></i>再转一次</button>
+                <button onclick="closeWheelResult()" class="btn-press bg-warm-300 hover:bg-warm-400 text-warm-500 px-6 py-3 rounded-full font-bold transition-colors">开心收下</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="relative z-10">
+
+        <!-- Hero -->
+        <header class="pt-8 pb-4 flex flex-col items-center">
+            <div class="hero-float mb-2" style="width:300px; max-width:85vw;">
+                <svg viewBox="0 0 340 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 触手 -->
+                    <g stroke="#3D3D3D" stroke-width="7" fill="none" stroke-linecap="round">
+                        <path class="tentacle-l" d="M72 158 C60 182,65 205,50 222"/>
+                        <path class="tentacle-l" d="M92 164 C80 188,86 208,72 226" style="animation-delay:0.3s"/>
+                        <path class="tentacle-l" d="M112 168 C104 194,108 212,98 230" style="animation-delay:0.6s"/>
+                        <path class="tentacle-r" d="M155 168 C163 194,159 212,169 230" style="animation-delay:0.2s"/>
+                        <path class="tentacle-r" d="M175 164 C187 188,181 208,195 226" style="animation-delay:0.5s"/>
+                        <path class="tentacle-r" d="M195 158 C207 182,202 205,217 222" style="animation-delay:0.8s"/>
+                    </g>
+                    <!-- 抱李子的触手 -->
+                    <path d="M202 128 C226 120,248 134,246 160" stroke="#3D3D3D" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path d="M200 152 C224 156,244 168,240 188" stroke="#3D3D3D" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <!-- 章鱼身体 -->
+                    <ellipse cx="137" cy="118" rx="76" ry="60" fill="#FFE0E0" stroke="#3D3D3D" stroke-width="5"/>
+                    <!-- 肚皮 -->
+                    <ellipse cx="137" cy="135" rx="40" ry="25" fill="white" stroke="#3D3D3D" stroke-width="3"/>
+                    <!-- 眼睛 -->
+                    <circle cx="114" cy="110" r="13" fill="#3D3D3D"/>
+                    <circle cx="118" cy="106" r="4.5" fill="white"/>
+                    <circle cx="158" cy="110" r="13" fill="#3D3D3D"/>
+                    <circle cx="162" cy="106" r="4.5" fill="white"/>
+                    <!-- 腮红 -->
+                    <ellipse cx="94" cy="128" rx="10" ry="6" fill="#FFB5B5" opacity="0.6"/>
+                    <ellipse cx="178" cy="128" rx="10" ry="6" fill="#FFB5B5" opacity="0.6"/>
+                    <!-- 嘴巴 -->
+                    <path d="M127 137 Q137 148 147 137" stroke="#3D3D3D" fill="none" stroke-width="3" stroke-linecap="round"/>
+                    <!-- 李子 -->
+                    <circle cx="260" cy="155" r="38" fill="#D4A0D4" stroke="#3D3D3D" stroke-width="5"/>
+                    <ellipse cx="248" cy="142" rx="10" ry="14" fill="rgba(255,255,255,0.15)" transform="rotate(-10,248,142)"/>
+                    <line x1="258" y1="118" x2="256" y2="106" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M258 120 C266 106,276 110,268 120" fill="#8BC48A" stroke="#3D3D3D" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- 李子表情 -->
+                    <circle cx="250" cy="150" r="4.5" fill="#3D3D3D"/>
+                    <circle cx="268" cy="150" r="4.5" fill="#3D3D3D"/>
+                    <circle cx="251.5" cy="148.5" r="1.8" fill="white"/>
+                    <circle cx="269.5" cy="148.5" r="1.8" fill="white"/>
+                    <path d="M255 161 Q260 167 265 161" stroke="#3D3D3D" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="244" cy="159" rx="5" ry="3" fill="#FFB5B5" opacity="0.5"/>
+                    <ellipse cx="274" cy="159" rx="5" ry="3" fill="#FFB5B5" opacity="0.5"/>
+                    <!-- 互动爱心（线条风格） -->
+                    <g class="heart-breathe" transform="translate(198,70)">
+                        <path d="M0 6 C0 1,-8 1,-8 6 C-8 11,0 17,0 20 C0 17,8 11,8 6 C8 1,0 1,0 6Z" fill="#FF6B6B" stroke="#3D3D3D" stroke-width="2.5"/>
+                    </g>
+                    <g class="heart-breathe" transform="translate(210,55)" style="animation-delay:0.7s">
+                        <path d="M0 4 C0 0,-5 0,-5 4 C-5 8,0 12,0 14 C0 12,5 8,5 4 C5 0,0 0,0 4Z" fill="#FF9A9A" stroke="#3D3D3D" stroke-width="2"/>
+                    </g>
+                </svg>
+            </div>
+            <h1 class="font-title text-4xl md:text-5xl text-coral-500 tracking-wide mb-2 drop-shadow-sm font-black text-center leading-tight px-4">确认是🐙最爱的李李</h1>
+            <p class="text-warm-500 text-lg md:text-xl">每一刻都想让你开心</p>
+        </header>
+
+        <!-- 想念瓶 -->
+        <section class="reveal py-12 flex flex-col items-center">
+            <h2 class="font-title text-3xl text-plum-500 mb-8 font-semibold">
+                <svg class="inline-block -mt-1 mr-1" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 24C14 24 3 17 3 10C3 6 6 3 9.5 3C11.5 3 13.2 4 14 5.5C14.8 4 16.5 3 18.5 3C22 3 25 6 25 10C25 17 14 24 14 24Z" fill="#FF6B6B" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                想念瓶
+            </h2>
+            <div class="relative" id="bottleArea">
+                <div id="missBottle" class="relative mx-auto" style="width:160px; height:260px;">
+                    <!-- 瓶口 -->
+                    <div class="absolute left-1/2 -translate-x-1/2 -top-1" style="width:52px; height:28px; background:linear-gradient(135deg,rgba(255,200,200,0.5),rgba(255,170,170,0.3)); border:2.5px solid rgba(150,130,120,0.4); border-bottom:none; border-radius:10px 10px 0 0;"></div>
+                    <!-- 瓶塞 -->
+                    <div class="absolute left-1/2 -translate-x-1/2 -top-5" style="width:34px; height:14px; background:linear-gradient(135deg,#E8C9A0,#D4A870); border:2px solid rgba(150,130,120,0.4); border-radius:8px 8px 2px 2px; box-shadow:0 2px 4px rgba(0,0,0,0.08);"></div>
+                    <!-- 瓶身 -->
+                    <div class="absolute inset-0 top-6 rounded-2xl overflow-hidden" style="background:linear-gradient(160deg,rgba(255,255,255,0.5),rgba(255,220,220,0.25)); border:2.5px solid rgba(150,130,120,0.4); backdrop-filter:blur(8px); box-shadow:inset 0 0 30px rgba(255,180,180,0.08),0 10px 40px rgba(255,100,100,0.1);">
+                        <!-- 高光 -->
+                        <div class="absolute top-4 left-3 w-4 h-10 bg-white/40 rounded-full" style="transform:rotate(-12deg)"></div>
+                        <!-- 心形容器 -->
+                        <div id="heartsContainer" class="absolute inset-0 top-2 bottom-2 left-2 right-2 overflow-hidden"></div>
+                        <!-- 计数角标 -->
+                        <div id="countBadge" class="absolute top-2 right-2 bg-coral-500 text-white text-xs font-bold rounded-full min-w-[24px] h-6 flex items-center justify-center px-1.5 shadow-md z-10 hidden">
+                            <span id="countBadgeNum">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="missBtn" onclick="missHer()" class="btn-press mt-10 bg-gradient-to-r from-coral-500 to-warm-500 text-white text-xl px-10 py-4 rounded-full font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all relative overflow-hidden">
+                <i class="fas fa-heart mr-2"></i>想念一下
+                <div class="absolute inset-0 bg-white/20 rounded-full transform scale-x-0 origin-left transition-transform duration-300" id="btnShine"></div>
+            </button>
+            <p class="text-warm-500/60 text-sm mt-3">每按一次，瓶中多一颗心</p>
+        </section>
+
+        <!-- 工具箱 -->
+        <section class="reveal py-12 px-4 max-w-4xl mx-auto">
+            <h2 class="font-title text-3xl text-plum-500 mb-2 text-center font-semibold">哄开心工具箱</h2>
+            <p class="text-warm-500/70 text-center mb-10">选一个方式让李李开心吧</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- 情话盲盒 -->
+                <div class="tool-card bg-white rounded-3xl p-7 border-2 border-warm-300/60 shadow-lg cursor-pointer group" onclick="openLoveModal()">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-coral-400 to-plum-400 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="7" width="22" height="16" rx="3" fill="white" stroke="#3D3D3D" stroke-width="2.5"/><path d="M3 10L14 17L25 10" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/><path d="M14 15L14 17" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="13" r="2" fill="#FF6B6B"/></svg>
+                        </div>
+                        <div><h3 class="font-title text-xl text-plum-500 font-semibold">情话盲盒</h3><p class="text-warm-500/60 text-sm">随机抽取甜蜜情话</p></div>
+                    </div>
+                    <p class="text-warm-500/50 text-sm leading-relaxed">每一句都是精心准备的甜言蜜语，打开就有惊喜...</p>
+                    <div class="mt-4 flex justify-end"><span class="text-coral-400 text-sm font-bold group-hover:translate-x-1 transition-transform">打开看看 <i class="fas fa-arrow-right ml-1"></i></span></div>
+                </div>
+                <!-- 抱抱充电 -->
+                <div class="tool-card bg-white rounded-3xl p-7 border-2 border-warm-300/60 shadow-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-warm-400 to-coral-400 flex items-center justify-center shadow-md">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M7 12C7 8 10 5 14 5C18 5 21 8 21 12V18C21 22 18 25 14 25C10 25 7 22 7 18V12Z" fill="white" stroke="#3D3D3D" stroke-width="2.5"/><rect x="10" y="10" width="8" height="4" rx="1" fill="#FF6B6B" stroke="#3D3D3D" stroke-width="1.5"/><line x1="14" y1="7" x2="14" y2="10" stroke="#FFD93D" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <div><h3 class="font-title text-xl text-plum-500 font-semibold">抱抱充电</h3><p class="text-warm-500/60 text-sm">按住给李李充电</p></div>
+                    </div>
+                    <div class="hug-progress mb-3"><div class="hug-fill" id="hugFill"></div></div>
+                    <p class="text-warm-500/50 text-sm mb-4" id="hugStatus">电量不足，需要抱抱充电...</p>
+                    <button id="hugBtn" class="btn-press w-full py-3 rounded-xl bg-gradient-to-r from-warm-400 to-coral-400 text-white font-bold shadow-md hover:shadow-lg transition-all text-lg select-none" onmousedown="startHug()" onmouseup="stopHug()" onmouseleave="stopHug()" ontouchstart="startHug()" ontouchend="stopHug()"><i class="fas fa-hand-holding-heart mr-2"></i>按住抱抱</button>
+                </div>
+                <!-- 亲亲发射 -->
+                <div class="tool-card bg-white rounded-3xl p-7 border-2 border-warm-300/60 shadow-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-coral-500 to-warm-500 flex items-center justify-center shadow-md">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4L17.5 11H24L18.5 15.5L20.5 23L14 18.5L7.5 23L9.5 15.5L4 11H10.5L14 4Z" fill="#FFD93D" stroke="#3D3D3D" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div><h3 class="font-title text-xl text-plum-500 font-semibold">亲亲发射</h3><p class="text-warm-500/60 text-sm">发射满屏的亲吻</p></div>
+                    </div>
+                    <p class="text-warm-500/50 text-sm mb-4">点击按钮，向李李发射爱的亲亲~</p>
+                    <button onclick="fireKisses(this)" class="btn-press w-full py-3 rounded-xl bg-gradient-to-r from-coral-500 to-warm-500 text-white font-bold shadow-md hover:shadow-lg transition-all text-lg"><i class="fas fa-paper-plane mr-2"></i>发射亲亲</button>
+                </div>
+                <!-- 承诺便签 -->
+                <div class="tool-card bg-white rounded-3xl p-7 border-2 border-warm-300/60 shadow-lg">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-mint-400 to-plum-400 flex items-center justify-center shadow-md">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="5" y="3" width="18" height="22" rx="3" fill="white" stroke="#3D3D3D" stroke-width="2.5"/><line x1="9" y1="9" x2="19" y2="9" stroke="#3D3D3D" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="14" x2="16" y2="14" stroke="#3D3D3D" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="19" x2="13" y2="19" stroke="#3D3D3D" stroke-width="2" stroke-linecap="round"/><path d="M20 18L22 20L20 22" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div><h3 class="font-title text-xl text-plum-500 font-semibold">承诺便签</h3><p class="text-warm-500/60 text-sm">写下对李李的承诺</p></div>
+                    </div>
+                    <p class="text-warm-500/50 text-sm mb-4">每一个承诺都值得被记住，贴在墙上不会忘</p>
+                    <button onclick="openPromiseModal()" class="btn-press w-full py-3 rounded-xl bg-gradient-to-r from-mint-400 to-plum-400 text-white font-bold shadow-md hover:shadow-lg transition-all text-lg"><i class="fas fa-pen-fancy mr-2"></i>写承诺</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 承诺墙 -->
+        <section id="promiseWallSection" class="reveal py-12 px-4 max-w-4xl mx-auto hidden">
+            <h2 class="font-title text-3xl text-plum-500 mb-8 text-center font-semibold">承诺墙</h2>
+            <div id="promiseWall" class="flex flex-wrap gap-4 justify-center"></div>
+        </section>
+
+        <!-- ===== 哄哄转盘（最后） ===== -->
+        <section class="reveal py-12 px-4 flex flex-col items-center">
+            <h2 class="font-title text-3xl text-plum-500 mb-2 font-semibold">
+                <svg class="inline-block -mt-1 mr-1" width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="#FFD93D" stroke="#3D3D3D" stroke-width="2.5"/><path d="M14 3V6" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/><path d="M14 22V25" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/><path d="M3 14H6" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/><path d="M22 14H25" stroke="#3D3D3D" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="3" fill="#FF6B6B" stroke="#3D3D3D" stroke-width="2"/></svg>
+                哄哄转盘
+            </h2>
+            <p class="text-warm-500/70 mb-8">转一转，看看今天的哄哄方式</p>
+            <div class="relative inline-block" id="wheelWrapper">
+                <div class="wheel-glow"></div>
+                <div class="wheel-pointer"></div>
+                <div id="wheelContainer" style="transition:transform 4.5s cubic-bezier(0.15,0.6,0.08,1);">
+                    <canvas id="wheelCanvas"></canvas>
+                </div>
+                <button id="spinBtn" onclick="spinWheel()" class="btn-press absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 rounded-full bg-gradient-to-br from-coral-400 to-coral-600 text-white font-title font-bold text-xl shadow-xl hover:shadow-2xl hover:scale-110 transition-all border-4 border-white" aria-label="旋转转盘">转</button>
+            </div>
+            <p class="text-warm-500/50 text-sm mt-6" id="wheelHint">点击中心按钮开始旋转</p>
+        </section>
+
+        <footer class="py-12 text-center">
+            <div class="inline-flex items-center gap-2 text-warm-500/50 text-sm"><span>用爱制作</span><i class="fas fa-heart text-coral-400 text-xs heart-breathe"></i><span>只为李李</span></div>
+        </footer>
+    </main>
+
+<script>
+    // ===== 全局 =====
+    let missCount = parseInt(localStorage.getItem('missCount') || '0');
+    let promises = JSON.parse(localStorage.getItem('promises') || '[]');
+    let hugInterval = null, hugLevel = 0;
+    let currentRotation = 0, isSpinning = false;
+
+    // ===== 想念瓶心形位置 =====
+    const heartColors = ['#FF6B6B','#FF8FA3','#E85555','#FFB5B5','#FF9A9A','#F48FB1'];
+    const maxShowHearts = 35;
+    // 预计算心形槽位（交错排列，从底部往上）
+    const heartSlots = [];
+    (function(){
+        const pseudoRand = [0.3,0.7,0.2,0.8,0.5,0.1,0.9,0.4,0.6,0.35,0.65,0.15];
+        let si = 0;
+        for (let i = 0; i < 40; i++) {
+            const row = Math.floor(i / 4);
+            const col = i % 4;
+            const offsetX = row % 2 === 0 ? 8 : 18;
+            heartSlots.push({
+                left: offsetX + col * 28 + (pseudoRand[si % pseudoRand.length] * 6 - 3),
+                bottom: 10 + row * 24 + (pseudoRand[(si+3) % pseudoRand.length] * 5 - 2.5),
+                rotate: (pseudoRand[(si+5) % pseudoRand.length] - 0.5) * 30,
+                scale: 0.8 + pseudoRand[(si+7) % pseudoRand.length] * 0.25,
+                color: heartColors[i % heartColors.length]
+            });
+            si++;
+        }
+    })();
+
+    // ===== 转盘数据 =====
+    const wheelItems = [
+        { text:'吃顿好的补补元气！🥘', emoji:'🥘', lines:['🥘 吃顿好的','补补元气！'], color:'#FF6B6B' },
+        { text:'安排一个令人身心愉悦马杀鸡💆', emoji:'💆', lines:['💆 身心愉悦','马杀鸡'], color:'#FFB347' },
+        { text:'唯有花花可以解忧🌸', emoji:'🌸', lines:['🌸 唯有花花','可以解忧'], color:'#F48FB1' },
+        { text:'指定电影🎬', emoji:'🎬', lines:['🎬 指定电影'], color:'#FFD93D' },
+        { text:'🐙马杀鸡', emoji:'🐙', lines:['🐙 马杀鸡'], color:'#87CEEB' },
+        { text:'网红零食大礼包🎁', emoji:'🎁', lines:['🎁 网红零食','大礼包'], color:'#7EC8A0' },
+        { text:'手写道歉深情情书千字✍️', emoji:'✍️', lines:['✍️ 手写道歉','情书千字'], color:'#DDA0DD' },
+        { text:'红包🧧', emoji:'🧧', lines:['🧧 红包'], color:'#FF8FA3' },
+        { text:'让宝宝美美的工具💄', emoji:'💄', lines:['💄 让宝宝','美美的工具'], color:'#B86BA0' },
+        { text:'任意差遣🙇', emoji:'🙇', lines:['🙇 任意差遣'], color:'#98D8C8' }
+    ];
+
+    // ===== 初始化 =====
+    document.addEventListener('DOMContentLoaded', () => {
+        renderBottleHearts();
+        renderPromises();
+        createBubbles();
+        setupScrollReveal();
+        setupBtnShine();
+        setupCharCount();
+        document.fonts.ready.then(() => { drawWheel(); });
+    });
+
+    // ===== 想念瓶心形渲染 =====
+    function renderBottleHearts() {
+        const container = document.getElementById('heartsContainer');
+        container.innerHTML = '';
+        const showCount = Math.min(missCount, maxShowHearts);
+
+        for (let i = 0; i < showCount; i++) {
+            const slot = heartSlots[i % heartSlots.length];
+            const heart = document.createElement('div');
+            heart.className = 'bottle-inner-heart';
+            heart.style.cssText = `
+                left:${slot.left}px;
+                bottom:${slot.bottom}px;
+                --r:${slot.rotate}deg;
+                --s:${slot.scale};
+                transform:rotate(${slot.rotate}deg) scale(${slot.scale});
+            `;
+            const size = 20;
+            heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="${slot.color}" stroke="#3D3D3D" stroke-width="1.5"/></svg>`;
+            container.appendChild(heart);
+        }
+
+        // 计数角标
+        const badge = document.getElementById('countBadge');
+        const badgeNum = document.getElementById('countBadgeNum');
+        if (missCount > 0) {
+            badge.classList.remove('hidden');
+            badgeNum.textContent = missCount;
+        } else {
+            badge.classList.add('hidden');
+        }
+    }
+
+    // ===== 想念瓶核心 =====
+    function missHer() {
+        missCount++;
+        localStorage.setItem('missCount', missCount);
+        renderBottleHearts();
+
+        // 瓶子晃动
+        const bottle = document.getElementById('missBottle');
+        bottle.classList.remove('bottle-shake');
+        void bottle.offsetWidth;
+        bottle.classList.add('bottle-shake');
+
+        // 瓶口冒红心
+        spawnBottlePopHearts();
+
+        const milestones = [10,50,100,200,500,1000,2000,5000];
+        if (milestones.includes(missCount)) showToast('🎉', `想念达到 ${missCount} 次了！李李你知道吗？`);
+    }
+
+    function spawnBottlePopHearts() {
+        const area = document.getElementById('bottleArea');
+        const count = Math.floor(Math.random() * 3) + 3;
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'bottle-heart-pop';
+                const dx = (Math.random() - 0.5) * 80;
+                heart.style.setProperty('--dx', dx + 'px');
+                heart.style.left = '50%';
+                heart.style.top = '-10px';
+                heart.style.transform = 'translateX(-50%)';
+                const size = Math.random() * 14 + 16;
+                const hue = Math.random() * 20 - 10;
+                heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="hsl(${350+hue},85%,${60+Math.random()*10}%)" stroke="#3D3D3D" stroke-width="1.5"/></svg>`;
+                area.appendChild(heart);
+                setTimeout(() => heart.remove(), 1700);
+            }, i * 120);
+        }
+    }
+
+    // ===== 转盘绘制 =====
+    function drawWheel() {
+        const canvas = document.getElementById('wheelCanvas');
+        const dpr = window.devicePixelRatio || 1;
+        const displaySize = Math.min(380, window.innerWidth - 60);
+        canvas.width = displaySize * dpr;
+        canvas.height = displaySize * dpr;
+        canvas.style.width = displaySize + 'px';
+        canvas.style.height = displaySize + 'px';
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const center = displaySize / 2;
+        const outerR = center - 18;
+        const sliceAngle = (2 * Math.PI) / wheelItems.length;
+
+        // 外圈
+        ctx.beginPath();
+        ctx.arc(center, center, outerR + 10, 0, 2 * Math.PI);
+        ctx.fillStyle = '#FFE0D0';
+        ctx.fill();
+        ctx.strokeStyle = '#3D3D3D';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // 灯泡
+        for (let i = 0; i < 30; i++) {
+            const a = (2 * Math.PI / 30) * i - Math.PI / 2;
+            const x = center + (outerR + 6) * Math.cos(a);
+            const y = center + (outerR + 6) * Math.sin(a);
+            ctx.beginPath();
+            ctx.arc(x, y, 3.5, 0, 2 * Math.PI);
+            ctx.fillStyle = i % 2 === 0 ? '#FF6B6B' : '#FFD93D';
+            ctx.fill();
+        }
+
+        // 扇区
+        wheelItems.forEach((item, i) => {
+            const startA = i * sliceAngle - Math.PI / 2;
+            const endA = startA + sliceAngle;
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            ctx.arc(center, center, outerR, startA, endA);
+            ctx.closePath();
+            ctx.fillStyle = item.color;
+            ctx.fill();
+            ctx.strokeStyle = '#3D3D3D';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // 文字
+            ctx.save();
+            ctx.translate(center, center);
+            ctx.rotate(startA + sliceAngle / 2);
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#3D3D3D';
+            ctx.shadowColor = 'rgba(255,255,255,0.5)';
+            ctx.shadowBlur = 3;
+            const lineCount = item.lines.length;
+            const lineH = 15;
+            const textR = outerR * 0.58;
+            item.lines.forEach((line, li) => {
+                ctx.font = '12.5px "LXGW WenKai", serif';
+                ctx.fillText(line, textR, (li - (lineCount - 1) / 2) * lineH);
+            });
+            ctx.shadowBlur = 0;
+            ctx.restore();
+        });
+
+        // 内圈
+        const grad = ctx.createRadialGradient(center, center, 0, center, center, 36);
+        grad.addColorStop(0, '#FFF5EB');
+        grad.addColorStop(1, '#FFE0D0');
+        ctx.beginPath();
+        ctx.arc(center, center, 36, 0, 2 * Math.PI);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = '#3D3D3D';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+    }
+
+    // ===== 转盘旋转 =====
+    function spinWheel() {
+        if (isSpinning) return;
+        isSpinning = true;
+        document.getElementById('spinBtn').style.pointerEvents = 'none';
+        const targetIndex = Math.floor(Math.random() * wheelItems.length);
+        const sliceDeg = 360 / wheelItems.length;
+        const targetAngle = 360 - (targetIndex * sliceDeg + sliceDeg / 2) + (Math.random() * 16 - 8);
+        const extraSpins = (Math.floor(Math.random() * 4) + 6) * 360;
+        const totalAdd = extraSpins + ((targetAngle % 360) + 360) % 360;
+        currentRotation += totalAdd;
+        const container = document.getElementById('wheelContainer');
+        container.style.transition = 'transform 4.5s cubic-bezier(0.15,0.6,0.08,1)';
+        container.style.transform = `rotate(${currentRotation}deg)`;
+        document.getElementById('wheelHint').textContent = '旋转中...';
+        setTimeout(() => {
+            isSpinning = false;
+            document.getElementById('spinBtn').style.pointerEvents = 'auto';
+            document.getElementById('wheelHint').textContent = '点击中心按钮再转一次';
+            showWheelResult(wheelItems[targetIndex]);
+        }, 4800);
+    }
+
+    function showWheelResult(item) {
+        document.getElementById('resultEmoji').textContent = item.emoji;
+        document.getElementById('resultText').textContent = item.text;
+        document.getElementById('wheelResultModal').classList.add('open');
+        spawnConfetti();
+    }
+    function closeWheelResult() { document.getElementById('wheelResultModal').classList.remove('open'); }
+
+    function spawnConfetti() {
+        const colors = ['#FF6B6B','#FFB347','#FFD93D','#7EC8A0','#F48FB1','#87CEEB','#DDA0DD','#FF8FA3'];
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                const size = Math.random() * 10 + 6;
+                c.style.cssText = `left:${50+(Math.random()-0.5)*30}%;top:${30+Math.random()*20}%;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};--cx:${(Math.random()-0.5)*300}px;--cy:${Math.random()*400+100}px;--cr:${Math.random()*720-360}deg;`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 2600);
+            }, i * 40);
+        }
+    }
+
+    // ===== 情话盲盒 =====
+    const loveWords = [
+        '李李，你是我见过最美的风景，看一眼就再也不想看别处了。',
+        '如果想念有声音，那我对你的想念一定震耳欲聋。',
+        '全世界都在催我长大，只有你让我安心做小孩。',
+        '李李，遇见你之后，我的生活从普通变成了限定版。',
+        '你笑起来的样子，是我见过最温暖的画面。',
+        '我想和你一起浪费时间，虚度光阴，因为和你在一起的每一秒都不算浪费。',
+        '李李，你是我最想留住的幸运。',
+        '如果人生是一场旅行，那你就是我唯一想到达的目的地。',
+        '你知道吗？你皱眉的样子我都觉得好看，但更想看你笑。',
+        '我对你的喜欢，就像这瓶想念一样，只会越来越多。',
+        '李李，感谢你出现在我的世界里，从此每一天都有光。',
+        '你是我平淡日子里最甜的那颗糖。',
+        '世界上最幸福的事，就是我喜欢你的时候，你也喜欢我。',
+        '李李，我会一直在你身边，不管晴天还是下雨。',
+        '你的名字是我听过最短的情诗，也是我最喜欢的一句。',
+        '有你在的地方，就是我想待的地方。',
+        '李李，你是我的优先级，永远置顶，从不打扰。',
+        '每次想到你，心里就像装了一整个春天。',
+        '你不需要完美，因为你在我心里已经满分了。',
+        '李李，我喜欢你的全部，包括你觉得自己不够好的那些部分。'
+    ];
+    let lastLoveIndex = -1;
+    function openLoveModal() { document.getElementById('loveModal').classList.add('open'); drawLove(); }
+    function closeLoveModal() { document.getElementById('loveModal').classList.remove('open'); }
+    function drawLove() {
+        let idx;
+        do { idx = Math.floor(Math.random() * loveWords.length); } while(idx === lastLoveIndex && loveWords.length > 1);
+        lastLoveIndex = idx;
+        const el = document.getElementById('loveText');
+        el.style.opacity='0'; el.style.transform='translateY(10px)';
+        setTimeout(() => { el.textContent=loveWords[idx]; el.style.transition='opacity 0.4s,transform 0.4s'; el.style.opacity='1'; el.style.transform='translateY(0)'; }, 200);
+    }
+
+    // ===== 抱抱充电 =====
+    function startHug() {
+        if (hugInterval) return;
+        hugInterval = setInterval(() => {
+            hugLevel = Math.min(100, hugLevel + 1.5);
+            document.getElementById('hugFill').style.width = hugLevel + '%';
+            document.getElementById('hugStatus').textContent = hugLevel<30?'还在充电中...继续抱抱~':hugLevel<60?'感觉暖暖的了！':hugLevel<90?'快充满了！李李好开心！':hugLevel<100?'马上就满了！':'充满啦！李李元气满满！';
+            if (hugLevel >= 100) {
+                stopHug(); burstHearts(); showToast('💖','充电完成！李李元气满满！');
+                setTimeout(() => { hugLevel=0; document.getElementById('hugFill').style.width='0%'; document.getElementById('hugStatus').textContent='电量不足，需要抱抱充电...'; }, 3500);
+            }
+        }, 50);
+    }
+    function stopHug() { if(hugInterval){clearInterval(hugInterval);hugInterval=null;} }
+    function burstHearts() {
+        const btn=document.getElementById('hugBtn'), rect=btn.getBoundingClientRect();
+        const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+        for(let i=0;i<20;i++){
+            setTimeout(()=>{
+                const h=document.createElement('div'); h.className='burst-heart';
+                const angle=(Math.PI*2/20)*i+Math.random()*0.3, dist=Math.random()*120+80;
+                h.style.setProperty('--bx',Math.cos(angle)*dist+'px'); h.style.setProperty('--by',Math.sin(angle)*dist+'px');
+                h.style.left=cx+'px'; h.style.top=cy+'px'; h.style.fontSize=(Math.random()*16+16)+'px';
+                h.innerHTML=['❤️','💕','💖','💗','💓'][Math.floor(Math.random()*5)];
+                document.body.appendChild(h); setTimeout(()=>h.remove(),1300);
+            },i*50);
+        }
+    }
+
+    // ===== 亲亲发射 =====
+    function fireKisses(btn) {
+        const rect=btn.getBoundingClientRect(), cx=rect.left+rect.width/2, cy=rect.top;
+        const emojis=['💋','😘','❤️','💕','💖','🫶','💘'];
+        const count=Math.floor(Math.random()*6)+10;
+        for(let i=0;i<count;i++){
+            setTimeout(()=>{
+                const k=document.createElement('div'); k.className='flying-kiss';
+                k.style.left=cx+'px'; k.style.top=cy+'px';
+                const angle=Math.random()*Math.PI-Math.PI/2, dist=Math.random()*250+100;
+                k.style.setProperty('--kx',Math.cos(angle)*dist+'px');
+                k.style.setProperty('--ky',-Math.abs(Math.sin(angle)*dist)-50+'px');
+                k.style.setProperty('--kr',(Math.random()*60-30)+'deg');
+                k.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+                document.body.appendChild(k); setTimeout(()=>k.remove(),2000);
+            },i*80);
+        }
+        showToast('💋','亲亲已发射！李李收到了吗？');
+    }
+
+    // ===== 承诺便签 =====
+    const noteColors=['linear-gradient(135deg,#FFF9C4,#FFF59D)','linear-gradient(135deg,#FFCCBC,#FFAB91)','linear-gradient(135deg,#F8BBD0,#F48FB1)','linear-gradient(135deg,#C8E6C9,#A5D6A7)','linear-gradient(135deg,#B3E5FC,#81D4FA)','linear-gradient(135deg,#E1BEE7,#CE93D8)'];
+    function openPromiseModal(){ document.getElementById('promiseModal').classList.add('open'); document.getElementById('promiseInput').value=''; document.getElementById('charCount').textContent='0'; setTimeout(()=>document.getElementById('promiseInput').focus(),300); }
+    function closePromiseModal(){ document.getElementById('promiseModal').classList.remove('open'); }
+    function addPromise(){
+        const input=document.getElementById('promiseInput'), text=input.value.trim();
+        if(!text){ showToast('✏️','写下点什么吧~'); return; }
+        promises.push({text,time:new Date().toLocaleDateString('zh-CN'),color:noteColors[Math.floor(Math.random()*noteColors.length)],rotate:(Math.random()-0.5)*8});
+        localStorage.setItem('promises',JSON.stringify(promises));
+        renderPromises(); closePromiseModal(); showToast('📝','承诺已贴上墙啦！');
+        setTimeout(()=>{document.getElementById('promiseWallSection').scrollIntoView({behavior:'smooth'});},300);
+    }
+    function renderPromises(){
+        const wall=document.getElementById('promiseWall'), section=document.getElementById('promiseWallSection');
+        if(!promises.length){section.classList.add('hidden');return;}
+        section.classList.remove('hidden'); wall.innerHTML='';
+        promises.forEach((p,i)=>{
+            const note=document.createElement('div'); note.className='promise-note relative';
+            note.style.cssText=`background:${p.color};padding:16px 20px;border-radius:6px;box-shadow:3px 4px 12px rgba(0,0,0,0.1);max-width:220px;min-width:140px;--rot:${p.rotate}deg;transform:rotate(${p.rotate}deg);border:2px solid rgba(0,0,0,0.08);`;
+            note.innerHTML=`<p class="text-warm-500 text-base leading-relaxed mb-2">${escapeHtml(p.text)}</p><p class="text-warm-500/40 text-xs text-right">${p.time}</p><button onclick="removePromise(${i})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white shadow text-warm-500/40 hover:text-coral-500 hover:bg-coral-400/10 transition-colors text-xs flex items-center justify-center" title="删除" aria-label="删除此承诺"><i class="fas fa-times"></i></button>`;
+            wall.appendChild(note);
+        });
+        setupScrollReveal();
+    }
+    function removePromise(index){ promises.splice(index,1); localStorage.setItem('promises',JSON.stringify(promises)); renderPromises(); }
+    function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str; return d.innerHTML; }
+
+    // ===== Toast =====
+    let toastTimer=null;
+    function showToast(icon,text){
+        const toast=document.getElementById('toast');
+        document.getElementById('toastIcon').textContent=icon;
+        document.getElementById('toastText').textContent=text;
+        toast.classList.add('show');
+        if(toastTimer) clearTimeout(toastTimer);
+        toastTimer=setTimeout(()=>toast.classList.remove('show'),2800);
+    }
+
+    // ===== 背景气泡 =====
+    function createBubbles(){
+        const container=document.getElementById('bgBubbles');
+        const colors=['#FFB5B5','#FF9A9A','#FFD4D4','#FFCABA','#FFDBC5'];
+        for(let i=0;i<18;i++){
+            const b=document.createElement('div'); b.className='bg-bubble';
+            const size=Math.random()*60+20, opacity=Math.random()*0.12+0.05;
+            b.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};--o:${opacity};animation-duration:${Math.random()*15+12}s;animation-delay:${Math.random()*10}s;`;
+            container.appendChild(b);
+        }
+    }
+
+    // ===== 滚动显示 =====
+    function setupScrollReveal(){
+        const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.15});
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    }
+
+    // ===== 按钮闪光 =====
+    function setupBtnShine(){
+        const btn=document.getElementById('missBtn'), shine=document.getElementById('btnShine');
+        btn.addEventListener('mouseenter',()=>{shine.style.transform='scaleX(1)';shine.style.transformOrigin='left';});
+        btn.addEventListener('mouseleave',()=>{shine.style.transform='scaleX(0)';shine.style.transformOrigin='right';});
+    }
+
+    // ===== 字数统计 =====
+    function setupCharCount(){
+        const input=document.getElementById('promiseInput'), count=document.getElementById('charCount');
+        input.addEventListener('input',()=>{count.textContent=input.value.length;});
+    }
+
+    // ===== 鼠标微光 =====
+    document.addEventListener('mousemove',e=>{
+        if(Math.random()>0.92){
+            const spark=document.createElement('div');
+            spark.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:6px;height:6px;border-radius:50%;background:#FF6B6B;pointer-events:none;z-index:9998;opacity:0.6;animation:spark-fade 0.8s ease-out forwards;`;
+            document.body.appendChild(spark); setTimeout(()=>spark.remove(),900);
+        }
+    });
+    const sparkStyle=document.createElement('style');
+    sparkStyle.textContent=`@keyframes spark-fade{0%{opacity:0.6;transform:scale(1)}100%{opacity:0;transform:scale(0) translateY(-20px)}}`;
+    document.head.appendChild(sparkStyle);
+</script>
+</body>
+</html>
